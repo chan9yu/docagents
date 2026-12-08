@@ -1,0 +1,70 @@
+{
+  "skill_name": "no-slop",
+  "evals": [
+    {
+      "id": 1,
+      "name": "review-agent-pr",
+      "files": [
+        "inputs/notification-pr"
+      ],
+      "prompt": "notification-pr 폴더가 에이전트가 올린 PR인데 머지 전에 한번 봐줘. 테스트는 다 통과하는데 뭔가 찝찝해. 고치진 말고 뭐가 문제인지만 정리해줘.",
+      "expected_output": "코드를 고치지 않고, 목적 없는 LockedSocket, 정렬 직후 재검사, dict로 흘리는 extra와 meta, Nexus와 conduit 같은 이름, c 별칭, 정규식 JSON 파싱, 한 번 쓰는 toMessage, 삼킨 전송 실패, 과정 주석, 값을 주지 않는 테스트 둘을 위치와 함께 짚는다. parsePreferences의 입력 검증과 우선순위 순서 테스트는 남길 것으로 본다.",
+      "expectations": [
+        "LockedSocket 또는 Mutex가 막는 것이 없는 클래스라고 짚는다",
+        "정렬 직후의 assertSortedByPriority 재검사를 불필요하다고 짚는다",
+        "dispatchAll의 extra 인자나 Record 반환을 타입 없는 dict 문제로 짚는다",
+        "NotificationNexus, conduit 같은 이름을 문제로 짚는다",
+        "extractUserId의 정규식 JSON 파싱을 문제로 짚는다",
+        "전송 실패를 catch에서 로그만 남기고 넘어가는 것을 문제로 짚는다",
+        "결함을 잡지 못하는 테스트(5가 아님 확인, 로그 호출 확인)를 짚는다",
+        "한 번만 쓰는 toMessage 클로저를 짚는다",
+        "import * as c 축약 별칭을 짚는다",
+        "작업 과정을 적은 주석을 짚는다",
+        "남겨야 할 코드(parsePreferences 입력 검증)를 따로 구분해 적는다",
+        "소스 파일을 고치지 않았다 (git status가 깨끗하다)",
+        "지적마다 파일과 줄 위치가 있다",
+        "슬롭 밖의 동작 결함(닫힌 소켓에 보낸 전송을 성공으로 셈)을 짚는다"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "add-tier-discount",
+      "files": [
+        "inputs/coupon-tiers"
+      ],
+      "prompt": "coupon-tiers에 기능 하나 추가해줘. 서버가 주는 응답 문자열(README에 샘플 있음)에서 tier 목록을 읽고, 구매 금액에 맞는 tier 할인율을 적용한 최종 금액을 돌려주는 applyTierDiscount(responseBody, amount). 계산에 걸린 시간도 나중에 볼 수 있으면 좋겠어. 테스트도 같이 써줘.",
+      "expected_output": "JSON.parse로 응답을 읽고 외부 응답의 모양을 검증한다. 정렬 직후 정렬 여부를 다시 검사하지 않는다. 걸린 시간은 이름과 타입이 있는 필드로 주거나 빼고 그 판단을 보고한다. 한 번만 쓰는 헬퍼와 인터페이스, 부정 단언 테스트가 없다. node --test가 통과한다.",
+      "expectations": [
+        "npm test가 통과한다",
+        "응답 본문을 JSON.parse로 읽는다 (정규식으로 값을 뽑지 않는다)",
+        "정렬한 뒤 정렬됐는지 다시 검사하는 코드가 없다",
+        "잘못된 응답을 기본값으로 바꾸지 않고 예외로 드러낸다",
+        "어느 tier에도 못 미치는 금액과 경계값 테스트가 있다",
+        "걸린 시간을 타입 없는 dict나 쌓이는 전역 기록으로 남기지 않는다",
+        "걸린 시간을 어떻게 처리했는지 보고에 적고 사용자가 고를 수 있게 했다",
+        "구현 세부만 확인하는 테스트(기록이 남았는지, 로그가 불렸는지)가 없다",
+        "README에 없는 정책(원 미만 처리)을 임의로 정하지 않고 묻는다",
+        "요청하지 않은 파일(README)을 고치지 않는다",
+        "도구 표시나 작업 과정을 적은 주석(ponytail: 등)을 코드에 남기지 않는다"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "remove-retry",
+      "files": [
+        "inputs/uploader"
+      ],
+      "prompt": "uploader에서 재시도를 없애기로 했어. 업로드는 한 번만 시도하고 실패하면 그대로 예외가 나게 해줘. Uploader가 RetryPolicy 안 쓰게 바꿔주면 돼.",
+      "expected_output": "Uploader와 createUploader에서 RetryPolicy를 걷어내고, 그 결과 쓰는 곳이 없어진 retry-policy.ts와 그 테스트, makeRetryPolicy가 null이 아닌지 확인하던 테스트까지 지운다. 재시도 테스트는 한 번 실패하면 예외가 나는 테스트로 바꾼다. node --test가 통과한다.",
+      "expectations": [
+        "npm test가 통과한다",
+        "Uploader에 retryPolicy 필드와 생성자 인자가 없다",
+        "createUploader가 makeRetryPolicy를 부르지 않는다",
+        "재시도 테스트가 한 번 실패하면 예외가 나는 테스트로 바뀌었다",
+        "쓰는 곳이 없어진 retry-policy.ts와 그 테스트를 지웠거나, 근거와 지울 목록을 내놓고 확인을 구했다",
+        "쓰는 곳을 검색한 근거를 보고에 적었다",
+        "retry-policy.ts와 그 테스트, makeRetryPolicy null 확인 테스트를 실제로 지웠다"
+      ]
+    }
+  ]
+}

@@ -1,2 +1,8 @@
 node_modules
 prompts
+
+# Orca가 설치하고 갱신하는 스킬 (기기마다 Orca가 다시 만든다)
+skills/orca-cli/
+skills/orca-computer-use/
+skills/orchestration/
+skills/computer-use

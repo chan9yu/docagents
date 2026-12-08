@@ -46,7 +46,7 @@ import type { ClientOptions } from './types';
 withTag(tag: string): /*elided*/ any;
 ```
 
-명시해 두면 호버와 IDE 표시에 타입 이름이 남고, 나중에 타입 배포를 켤 때 조용히 `any`로 회귀하지도 않는다.
+명시해 두면 호버와 IDE 표시에 타입 이름이 남는다. 나중에 타입 배포를 켤 때 오류 없이 `any`로 바뀌는 일도 막는다.
 
 ## 네이밍
 

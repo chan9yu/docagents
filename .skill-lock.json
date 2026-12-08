@@ -46,15 +46,6 @@
       "installedAt": "2026-07-27T01:05:38.065Z",
       "updatedAt": "2026-08-18T08:01:36.278Z"
     },
-    "playwright-skill": {
-      "source": "lackeyjb/playwright-skill",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/lackeyjb/playwright-skill.git",
-      "skillPath": "skills/playwright-skill/SKILL.md",
-      "skillFolderHash": "fdda6a87b3d8b51eb463164dc481ede49774a0d6",
-      "installedAt": "2026-07-27T01:22:18.112Z",
-      "updatedAt": "2026-08-18T08:01:38.077Z"
-    },
     "grilling": {
       "source": "mattpocock/skills",
       "sourceType": "github",

@@ -68,12 +68,12 @@ git config --local filter.strip-orca.smudge cat
 | `react.md` | 이벤트 핸들러와 이벤트 props, 훅의 이름 |
 | `testing.md` | TDD 원칙, mock 정책, flaky 테스트 처리, 금지 패턴 |
 | `typescript.md` | 타입 안전성, 반환 타입, 네이밍과 동사 선택, enum 대신 as const |
-| `korean-writing.md` | 명확성을 해치는 세 결함, 기호와 한자, 금지 표현 목록 |
-| `korean-writing-review.md` | 명확성 검토 질문, 비유와 번역 은유 판정, 고칠 때 생기는 새 위반, 검사 명령 |
+| `korean-writing.md` | 명확성을 해치는 세 결함, 기호와 한자, 금지 표현 목록, 제목과 구성, 대신 쓰는 메시지 |
+| `korean-writing-review.md` | 명확성 검토 질문, 비유와 번역 은유 판정, 고칠 때 생기는 새 위반, 지나치게 고친 곳 검증, 검사 명령 |
 
 ### 룰이 실리는 때
 
-frontmatter에 `paths`가 없는 룰은 세션마다 실린다. `autonomy.md`와 `change-baseline.md`, `git-baseline.md`, `korean-writing.md`가 그렇다. 넷 가운데 `korean-writing.md`가 19KB로 가장 크다.
+frontmatter에 `paths`가 없는 룰은 세션마다 실린다. `autonomy.md`와 `change-baseline.md`, `git-baseline.md`, `korean-writing.md`가 그렇다. 넷 가운데 `korean-writing.md`가 26KB로 가장 크다.
 
 `paths`가 있는 나머지 여덟 개는 에이전트가 그 패턴에 맞는 파일을 읽거나 고칠 때 실린다.
 

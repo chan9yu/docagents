@@ -6,3 +6,6 @@ skills/orca-cli/
 skills/orca-computer-use/
 skills/orchestration/
 skills/computer-use
+
+# 스크립트가 만드는 결과물
+dist

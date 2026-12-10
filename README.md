@@ -14,6 +14,7 @@
 ├── rules/                     # 언어와 도메인별 규칙 (12개)
 ├── scripts/
 │   ├── link-agents.sh         # 설정 폴더에 링크를 만든다
+│   ├── build-korean-writing-skill.sh  # 한국어 룰을 claude.ai 계정에 올릴 스킬 파일로 묶는다
 │   └── strip-orca-lock.jq     # 커밋할 때 .skill-lock.json에서 Orca 스킬 항목을 빼는 필터
 ├── .skill-lock.json           # 설치한 스킬의 출처와 버전 해시
 └── .gitattributes             # .skill-lock.json에 필터를 건다
@@ -112,6 +113,21 @@ npx skills update                # 전체 갱신
 ```
 
 설치하거나 갱신한 뒤에는 `skills/`와 `.skill-lock.json`의 변경을 커밋한다. 직접 만든 스킬은 `.skill-lock.json`에 없다.
+
+### 4. 한국어 룰을 claude.ai 계정에 올린다
+
+Claude 데스크탑 앱의 Chat과 Cowork에는 `~/.claude/rules`의 룰이 실리지 않는다. Chat은 `~/.claude`를 읽지 않는다. Cowork는 `~/.claude/rules`의 룰 파일이 작업 폴더 밖을 가리키는 링크면 건너뛴다([How Claude remembers your project](https://code.claude.com/docs/en/memory)). 두 곳에서도 한국어 룰을 쓰려면 스킬로 묶어 계정에 올린다.
+
+```bash
+bash ~/.agents/scripts/build-korean-writing-skill.sh
+open -a Claude ~/.agents/dist/korean-writing.skill
+```
+
+스크립트는 `rules/korean-writing.md`를 `SKILL.md`로, `rules/korean-writing-review.md`를 `references/`로 옮겨 `dist/korean-writing.skill`을 만든다. 파일을 열면 데스크탑 앱이 플러그인 업로드 화면에 미리보기를 띄우고, 업로드를 누르면 계정에 들어간다. `dist/`는 커밋하지 않는다.
+
+계정에 올린 스킬은 룰을 고쳐도 바뀌지 않는다. 룰을 고쳤으면 다시 묶어서 다시 올린다.
+
+스킬은 설명이 요청과 맞을 때만 실린다. 룰처럼 세션마다 실리지는 않는다.
 
 ## 요구 사항
 
